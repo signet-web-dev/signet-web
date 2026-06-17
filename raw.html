@@ -1,0 +1,503 @@
+<!doctype html>
+<html class="light" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Inter:wght@400;500;600&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-dim": "#dbd9dc",
+              outline: "#7e7577",
+              "on-secondary": "#ffffff",
+              "primary-fixed-dim": "#cdc4c5",
+              "on-tertiary-container": "#5e9449",
+              "secondary-fixed": "#ffe262",
+              "secondary-fixed-dim": "#e7c500",
+              "inverse-on-surface": "#f2f0f2",
+              tertiary: "#010800",
+              "on-tertiary-fixed": "#052100",
+              "on-tertiary-fixed-variant": "#1f510d",
+              "surface-variant": "#e4e2e4",
+              "error-container": "#ffdad6",
+              "surface-container-low": "#f5f3f5",
+              "surface-container": "#efedef",
+              "primary-fixed": "#e9e0e1",
+              "primary-container": "#221e1f",
+              "on-secondary-fixed-variant": "#534600",
+              "tertiary-fixed-dim": "#9cd682",
+              "on-primary": "#ffffff",
+              "outline-variant": "#cfc4c6",
+              surface: "#fbf8fb",
+              "inverse-surface": "#303032",
+              "on-tertiary": "#ffffff",
+              "on-error-container": "#93000a",
+              primary: "#080606",
+              "on-primary-fixed": "#1e1b1c",
+              error: "#ba1a1a",
+              "tertiary-container": "#062500",
+              "surface-bright": "#fbf8fb",
+              "secondary-container": "#fdd814",
+              "on-secondary-fixed": "#221b00",
+              "on-error": "#ffffff",
+              "surface-tint": "#635d5e",
+              "on-surface": "#1b1b1d",
+              background: "#fbf8fb",
+              secondary: "#6f5d00",
+              "on-primary-fixed-variant": "#4b4546",
+              "surface-container-lowest": "#ffffff",
+              "surface-container-high": "#eae7ea",
+              "tertiary-fixed": "#b7f39c",
+              "surface-container-highest": "#e4e2e4",
+              "on-surface-variant": "#4c4547",
+              "on-primary-container": "#8c8586",
+              "inverse-primary": "#cdc4c5",
+              "on-secondary-container": "#6f5e00",
+              "on-background": "#1b1b1d",
+            },
+            borderRadius: {
+              DEFAULT: "0.125rem",
+              lg: "0.25rem",
+              xl: "0.5rem",
+              full: "0.75rem",
+            },
+            spacing: {
+              "gutter-mobile": "16px",
+              "margin-mobile": "16px",
+              "margin-desktop": "auto",
+              "container-max": "1280px",
+              base: "8px",
+              "gutter-desktop": "24px",
+            },
+            fontFamily: {
+              "headline-lg": ["Rubik"],
+              "label-sm": ["IBM Plex Sans"],
+              "label-bold": ["IBM Plex Sans"],
+              "headline-lg-mobile": ["Rubik"],
+              "body-md": ["Inter"],
+              "body-lg": ["Inter"],
+              "headline-md": ["Rubik"],
+              "display-lg": ["Rubik"],
+            },
+            fontSize: {
+              "headline-lg": ["32px", { lineHeight: "1.2", fontWeight: "700" }],
+              "label-sm": ["12px", { lineHeight: "1.2", fontWeight: "500" }],
+              "label-bold": [
+                "14px",
+                {
+                  lineHeight: "1.2",
+                  letterSpacing: "0.05em",
+                  fontWeight: "600",
+                },
+              ],
+              "headline-lg-mobile": [
+                "24px",
+                { lineHeight: "1.2", fontWeight: "700" },
+              ],
+              "body-md": ["16px", { lineHeight: "1.5", fontWeight: "400" }],
+              "body-lg": ["18px", { lineHeight: "1.6", fontWeight: "400" }],
+              "headline-md": ["24px", { lineHeight: "1.3", fontWeight: "500" }],
+              "display-lg": ["48px", { lineHeight: "1.1", fontWeight: "700" }],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      .material-symbols-outlined {
+        font-variation-settings:
+          "FILL" 0,
+          "wght" 400,
+          "GRAD" 0,
+          "opsz" 24;
+        vertical-align: middle;
+      }
+      .carousel-container::-webkit-scrollbar {
+        display: none;
+      }
+      .carousel-container {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+    </style>
+  </head>
+  <body class="bg-background text-on-surface font-body-md overflow-x-hidden">
+    <!-- TopNavBar -->
+    <header
+      class="fixed w-full top-0 z-50 bg-surface border-b border-outline-variant h-20"
+    >
+      <div
+        class="flex justify-between items-center w-full px-gutter-desktop max-w-container-max mx-auto h-full"
+      >
+        <div class="flex items-center gap-8">
+          <span
+            class="text-headline-md font-headline-md font-bold text-secondary"
+            >Signet Tapes India</span
+          >
+          <nav class="hidden md:flex gap-6">
+            <a
+              class="font-label-bold text-label-bold text-on-surface-variant hover:text-secondary transition-colors"
+              href="#"
+              >Packaging</a
+            >
+            <a
+              class="font-label-bold text-label-bold text-on-surface-variant hover:text-secondary transition-colors"
+              href="#"
+              >Masking</a
+            >
+            <a
+              class="font-label-bold text-label-bold text-on-surface-variant hover:text-secondary transition-colors"
+              href="#"
+              >Specialty</a
+            >
+            <a
+              class="font-label-bold text-label-bold text-on-surface-variant hover:text-secondary transition-colors"
+              href="#"
+              >Double-Sided</a
+            >
+            <a
+              class="font-label-bold text-label-bold text-on-surface-variant hover:text-secondary transition-colors"
+              href="#"
+              >Bulk Orders</a
+            >
+          </nav>
+        </div>
+        <div class="flex items-center gap-4">
+          <button
+            class="hidden md:flex items-center gap-2 bg-secondary-container text-on-secondary-container px-6 py-2 rounded-lg font-label-bold text-label-bold hover:bg-secondary-fixed transition-all active:scale-95"
+          >
+            Request Quote
+          </button>
+          <div class="flex gap-2">
+            <button
+              class="p-2 hover:bg-surface-container rounded-full transition-colors"
+            >
+              <span class="material-symbols-outlined" data-icon="shopping_cart"
+                >shopping_cart</span
+              >
+            </button>
+            <button
+              class="p-2 hover:bg-surface-container rounded-full transition-colors"
+            >
+              <span class="material-symbols-outlined" data-icon="person"
+                >person</span
+              >
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+    <!-- Main Content -->
+    <main class="pt-20">
+      <!-- Hero Carousel Section -->
+      DONEEEEEEEEEEEEEEEEE
+      <!-- Trust Badges Bar -->
+      <section class="bg-surface border-b border-outline-variant py-8">
+        <div
+          class="max-w-container-max mx-auto px-gutter-desktop grid grid-cols-2 md:grid-cols-4 gap-8"
+        >
+          <div class="flex items-center gap-4">
+            <span
+              class="material-symbols-outlined text-secondary text-4xl"
+              data-icon="verified_user"
+              >verified_user</span
+            >
+            <div>
+              <p class="font-label-bold text-label-bold text-on-surface">
+                ISO 9001:2015
+              </p>
+              <p class="text-sm text-on-surface-variant">Quality Certified</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-4">
+            <span
+              class="material-symbols-outlined text-secondary text-4xl"
+              data-icon="precision_manufacturing"
+              >precision_manufacturing</span
+            >
+            <div>
+              <p class="font-label-bold text-label-bold text-on-surface">
+                Made in India
+              </p>
+              <p class="text-sm text-on-surface-variant">Factory Direct</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-4">
+            <span
+              class="material-symbols-outlined text-secondary text-4xl"
+              data-icon="shutter_speed"
+              >shutter_speed</span
+            >
+            <div>
+              <p class="font-label-bold text-label-bold text-on-surface">
+                48-Hour Dispatch
+              </p>
+              <p class="text-sm text-on-surface-variant">On Core SKUs</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-4">
+            <span
+              class="material-symbols-outlined text-secondary text-4xl"
+              data-icon="handshake"
+              >handshake</span
+            >
+            <div>
+              <p class="font-label-bold text-label-bold text-on-surface">
+                1 Box MOQ
+              </p>
+              <p class="text-sm text-on-surface-variant">For Custom Prints</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Featured Products Preview (Bento Grid) -->
+      <section class="py-20 max-w-container-max mx-auto px-gutter-desktop">
+        <div class="mb-12">
+          <h2 class="font-headline-lg text-headline-lg text-on-surface">
+            Industrial Catalog
+          </h2>
+          <p class="text-on-surface-variant mt-2">
+            Explore our high-performance adhesive solutions.
+          </p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Bento Item 1 -->
+          <div
+            class="md:col-span-2 md:row-span-2 relative rounded-lg overflow-hidden group bg-surface-container"
+          >
+            <img
+              alt="BOPP Packaging"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              data-alt="A stack of heavy-duty BOPP industrial packaging tape rolls in clear and tan colors. The rolls are arranged artistically with a focus on their thick, durable cores and the clean edges of the adhesive film. High-contrast studio lighting emphasizes the professional grade quality and industrial strength of the tape."
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuAf9C4I5Ow9nClHPaf1rPmt5hFW6xNex69wxU4VDsGabQB_pEQ_qIrZNJDBElg7B2e6svYpRhaCsKcCiRYIjVzMgsemTUpTQDCA_lP6ag_1sT2kS_FzkQB6ZdtXWAjvDMmcX6eGyxIiQMWVqn-gASOsrOVRoj7UABbmejeZf8em0l6ROnZdXhRPtxPhprC9uBm-cB85HiEtQ0E4lhS5zBFIJsvtESy6APKcPNrMbHKy9sEKEHmFD9F62N4NSkWZhJPBo23aay4tYQ"
+            />
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent p-8 flex flex-col justify-end"
+            >
+              <span
+                class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded text-xs font-bold w-fit mb-4"
+                >BEST SELLER</span
+              >
+              <h3 class="text-white font-headline-md text-headline-md">
+                High-Tack BOPP Packaging
+              </h3>
+              <p class="text-surface-container-high mt-2 max-w-md">
+                The gold standard for shipping and logistics. Reliable adhesion
+                in extreme Indian weather conditions.
+              </p>
+              <a
+                class="mt-6 text-secondary-fixed font-label-bold flex items-center gap-2 hover:underline"
+                href="#"
+              >
+                Explore Range
+                <span class="material-symbols-outlined">arrow_right_alt</span>
+              </a>
+            </div>
+          </div>
+          <!-- Bento Item 2 -->
+          <div
+            class="relative rounded-lg overflow-hidden group h-[300px] bg-surface-container"
+          >
+            <img
+              alt="Masking Tape"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              data-alt="High-grade industrial masking tape roll shown in a professional automotive painting setting. The light beige crepe paper texture is visible in high detail. The background shows a clean, organized workshop with soft, even lighting, highlighting the tape's utility for clean removals and precision masking work in industrial painting or construction."
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuDXLnx2VEwbiSr6gB71FDXe3LHonLZzNNAATvsd-riZFG6Z6-r419HyxyFMrkx1CfLx7ceBe3MDuWGaZy4Z17za2ia-uo9M2RA-GbG5kpu_syrzooqVKhXnQdDEKx2DiAxCJ6VVRPy10uCAYqz-n9p7o3CUsXW6vUec5q9kdgmDuyyam_aRwZ3h6VH9rmq1WM-pLJJmextZponhoagoerf_SJ7Hmvw6q1H_eqs4wMwqw5yKMZN9AMscPBACP_jfQc8QXt0_qslkJg"
+            />
+            <div
+              class="absolute inset-0 bg-black/40 p-6 flex flex-col justify-end"
+            >
+              <h3 class="text-white font-headline-md text-headline-md">
+                General Purpose Masking
+              </h3>
+              <p class="text-surface-container-high text-sm mt-1">
+                Clean removal. High temperature resistance.
+              </p>
+            </div>
+          </div>
+          <!-- Bento Item 3 -->
+          <div
+            class="relative rounded-lg overflow-hidden group h-[300px] bg-surface-container"
+          >
+            <img
+              alt="Double Sided"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              data-alt="Technical application of double-sided industrial adhesive tape on electronic components. The visual highlights the ultra-thin profile and strong bonding capability of the tape. Clean, clinical lighting with a professional corporate aesthetic. The focus is on the precision and technical sophistication of the adhesive solution."
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6i4Dh0VP9D8FbNNOzMgzzRD1QaN_Mm6Evg7PrR0zmebx4tFwhX8RxepC7GYUfVLHGkWRLlfLH9_6LVWV_JIF4dxCLgPo3THCm7mWlGiUjvFk9AY0ZJ3hv-zXEk2y9m6_tiEizxWTKUZUB2yz8DpRWvAouLi8ebzdyXrGtZAZ_6aIjAKxMYdeuGG1iEVPB5tIWtOkOrP0B9b7LL_v_b66e92Rx2VcrknWFrTwkCgpXhdW7FmC96PVCDToeuYxZlqDmg1VpPQ0IsA"
+            />
+            <div
+              class="absolute inset-0 bg-black/40 p-6 flex flex-col justify-end"
+            >
+              <h3 class="text-white font-headline-md text-headline-md">
+                Double-Sided Tapes
+              </h3>
+              <p class="text-surface-container-high text-sm mt-1">
+                Acrylic and tissue variants for industrial assembly.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <!-- Footer -->
+    <footer
+      class="w-full py-12 bg-surface-container-highest border-t border-outline-variant"
+    >
+      <div
+        class="grid grid-cols-1 md:grid-cols-4 gap-gutter-desktop px-gutter-desktop max-w-container-max mx-auto"
+      >
+        <div class="flex flex-col gap-4">
+          <span class="text-headline-sm font-headline-md text-on-surface"
+            >Signet Tapes India</span
+          >
+          <p class="text-on-surface-variant font-body-md">
+            Manufacturer of industrial-grade adhesive tapes for packaging,
+            logistics, and high-precision technical applications.
+          </p>
+          <div class="flex gap-4 mt-2">
+            <span
+              class="material-symbols-outlined text-on-surface-variant hover:text-secondary cursor-pointer"
+              data-icon="language"
+              >language</span
+            >
+            <span
+              class="material-symbols-outlined text-on-surface-variant hover:text-secondary cursor-pointer"
+              data-icon="share"
+              >share</span
+            >
+            <span
+              class="material-symbols-outlined text-on-surface-variant hover:text-secondary cursor-pointer"
+              data-icon="mail"
+              >mail</span
+            >
+          </div>
+        </div>
+        <div>
+          <h4
+            class="font-label-bold text-label-bold text-on-surface mb-6 uppercase tracking-wider"
+          >
+            Quick Links
+          </h4>
+          <ul class="flex flex-col gap-4">
+            <li>
+              <a
+                class="text-on-surface-variant hover:text-secondary underline transition-all"
+                href="#"
+                >ISO 9001 Certified</a
+              >
+            </li>
+            <li>
+              <a
+                class="text-on-surface-variant hover:text-secondary underline transition-all"
+                href="#"
+                >MSDS Sheets</a
+              >
+            </li>
+            <li>
+              <a
+                class="text-on-surface-variant hover:text-secondary underline transition-all"
+                href="#"
+                >Shipping Policy</a
+              >
+            </li>
+            <li>
+              <a
+                class="text-on-surface-variant hover:text-secondary underline transition-all"
+                href="#"
+                >Privacy Policy</a
+              >
+            </li>
+            <li>
+              <a
+                class="text-on-surface-variant hover:text-secondary underline transition-all"
+                href="#"
+                >Contact Support</a
+              >
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h4
+            class="font-label-bold text-label-bold text-on-surface mb-6 uppercase tracking-wider"
+          >
+            Products
+          </h4>
+          <ul class="flex flex-col gap-4">
+            <li>
+              <a
+                class="text-on-surface-variant hover:text-secondary transition-all"
+                href="#"
+                >Custom Printed Tapes</a
+              >
+            </li>
+            <li>
+              <a
+                class="text-on-surface-variant hover:text-secondary transition-all"
+                href="#"
+                >BOPP Tapes</a
+              >
+            </li>
+            <li>
+              <a
+                class="text-on-surface-variant hover:text-secondary transition-all"
+                href="#"
+                >Specialty Adhesive</a
+              >
+            </li>
+            <li>
+              <a
+                class="text-on-surface-variant hover:text-secondary transition-all"
+                href="#"
+                >Warehouse Supplies</a
+              >
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h4
+            class="font-label-bold text-label-bold text-on-surface mb-6 uppercase tracking-wider"
+          >
+            Hyderabad HQ
+          </h4>
+          <p class="text-on-surface-variant text-sm leading-relaxed">
+            Plot No. 44, Industrial Area,<br />
+            Cherlapally, Hyderabad,<br />
+            Telangana - 500051<br /><br />
+            <strong>Sales:</strong> +91 98765 43210<br />
+            <strong>Email:</strong> sales@signettapes.in
+          </p>
+        </div>
+      </div>
+      <div
+        class="max-w-container-max mx-auto px-gutter-desktop mt-12 pt-8 border-t border-outline-variant/30 flex flex-col md:flex-row justify-between items-center gap-4"
+      >
+        <p class="text-on-surface-variant text-body-md">
+          © 2024 Signet Tapes India - Industrial Grade Reliability
+        </p>
+        <div class="flex gap-6">
+          <span class="text-xs text-outline font-label-bold"
+            >GSTIN: 36AAAAA0000A1Z5</span
+          >
+          <span class="text-xs text-outline font-label-bold"
+            >UDYAM-TS-01-XXXX</span
+          >
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
